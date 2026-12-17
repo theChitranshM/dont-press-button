@@ -1,6 +1,6 @@
 # case
 
-116 x 112 x 66 mm, five parts, one plate. PLA, 0.2 mm layers, no supports intended. modelled and checked in software, not printed yet.
+72 x 86 x 53 mm, five parts, one plate, roughly 60 g of PLA or less. 0.28 mm layers, 2 walls, 5% infill, no supports intended. modelled and checked in software, not printed yet.
 
 | file | colour | prints |
 |---|---|---|
@@ -23,7 +23,7 @@
 
 ## put it together
 
-1. base: ESP32 into the four corners, chips down, pins up, usb toward the left edge. servo through the tower from the front, ears against it (M2 screws, or tape), shaft toward the back edge.
+1. base: ESP32 into the four corners, chips down, pins up, usb toward the back. servo through the tower from the front, ears against it (M2 screws, or tape), shaft toward the back edge.
 2. shell: OLED into the corners behind the window, a bit of tape over it. buzzer taped by the slots on the right.
 3. switch into the cup, wires on its legs, cup into the hole in the top from above, wires down.
 4. connect everything as in the main README. test it now, before it's closed.

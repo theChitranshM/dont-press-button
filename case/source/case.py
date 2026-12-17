@@ -34,35 +34,35 @@ OL_GLASS = (26.9, 19.4)              # [TYP]
 OL_GLASS_T = 1.6                     # [EST]
 OL_VIEW = (24.0, 13.0)               # [TYP] 21.74 x 10.86 active area + margin
 OL_VIEW_DV = 2.0                     # [EST] view centre above PCB centre
-ESP = (51.6, 28.4)                   # [TYP] 30-pin ESP32 devkit, USB-C
+ESP = (28.4, 51.6)                   # [TYP] 30-pin ESP32 devkit, USB-C
 BB = (47.0, 35.0)                    # [TYP] 170-point mini breadboard
 HORN_L, HORN_W0, HORN_W1 = 16.5, 7.4, 4.6   # [EST] single-arm horn from the SG90 bag
 
 # ---------- case ----------
-W, D, H = 116.0, 112.0, 56.0
-WALL = 2.4
-LIP_Z, SLOPE_Y = 8.0, 34.0
-R = 10.0
+W, D, H = 72.0, 86.0, 46.0
+WALL = 1.8
+LIP_Z, SLOPE_Y = 6.0, 21.0
+R = 6.0
 DECK = H - WALL
-BTN = (0.0, 72.0)
-CUP_R, CUP_IN_R = 26.0, 23.4
-FLARE = 4.0
-RIM_H = 2.0
-PLATE_TOP = H - 15.5
+BTN = (10.0, 42.0)
+CUP_R, CUP_IN_R = 17.5, 15.9
+FLARE = 2.5
+RIM_H = 1.2
+PLATE_TOP = H - 9.0
 CAP_R = CUP_IN_R - 0.4
-CAP_TOP = H + 10.0
-BASE_T = 2.4
-SV_X = 36.0
-SV_Z0 = 8.0
+CAP_TOP = H + 7.0
+BASE_T = 1.6
+SV_X = 20.0
+SV_Z0 = 9.0
 SHAFT_Z = SV_Z0 + SV_L - SV_SHAFT_OFF
 SV_TOP_Y = D - WALL - 0.5
 TOWER_Y0 = SV_TOP_Y - SV_FLANGE_FROM_TOP
-TOWER_T = 3.4
-ESP_X0, ESP_Y0 = -54.3, 58.0
-ESP_Z0 = BASE_T + 5.0
-USB_Y = ESP_Y0 + ESP[1] / 2
-ARM = 58.0
-SIGN = (44.0, 28.0)
+TOWER_T = 3.0
+ESP_X0, ESP_Y0 = -31.4, D - WALL - 0.8 - ESP[1]
+ESP_Z0 = BASE_T + 4.0
+USB_X = ESP_X0 + ESP[0] / 2
+ARM = 34.0
+SIGN = (30.0, 20.0)
 
 
 def rect(x0, x1, y0, y1):
@@ -142,14 +142,14 @@ def shell():
                         box(-vx - 1.2, vx + 1.2, OL_V - vv - 1.2, OL_V + vv + 1.2, 0.3, 0.32)])
     s -= on_slope(win + box(-vx, vx, OL_V - vv, OL_V + vv, -WALL - 1, 0))
     # USB-C notch, left wall, open to the bottom so the shell drops over the base
-    s -= box(-W, -W / 2 + WALL + 1, USB_Y - 7.25, USB_Y + 7.25, -1, ESP_Z0 + 3.6)
+    s -= box(USB_X - 7.25, USB_X + 7.25, D - WALL - 1, D + 1, -1, ESP_Z0 + 3.6)
     # servo shaft slot, back wall, open to the bottom
     s -= box(SV_X - 8, SV_X + 8, D - WALL - 1, D + 1, -1, SHAFT_Z)
     s -= cyl_y(8, D - WALL - 1, D + 1, SV_X, SHAFT_Z)
     # sound slots, right wall
     for i in range(5):
-        y = 46 + i * 5.5
-        s -= box(W / 2 - WALL - 1, W, y, y + 2, 16, 34)
+        y = 34 + i * 5
+        s -= box(W / 2 - WALL - 1, W, y, y + 2, 12, 26)
     # groove the base clicks into
     g = foot_in.offset(0.45, JoinType.Round) - foot_in.offset(-1, JoinType.Round)
     s -= prism(g, 5.0, 6.4)
@@ -160,7 +160,7 @@ def base():
     plate = foot_in.offset(-0.25, JoinType.Round)
     b = prism(plate, 0, BASE_T)
     lip = plate - plate.offset(-1.6, JoinType.Round)
-    keep = rect(-W, W, 16, 50) + rect(-W, W, 92, D - 14) + rect(-30, 20, D - 14, D)
+    keep = rect(-W, W, 9, 27)
     b += prism(lip ^ keep, 0, 7.0)
     bead = plate.offset(0.3, JoinType.Round) - plate.offset(-0.5, JoinType.Round)
     b += prism(bead ^ keep, 5.25, 6.15)
@@ -171,8 +171,6 @@ def base():
         blk = box(*sorted((cx - sx * 1.6, cx + sx * 2.2)), *sorted((cy - sy * 1.6, cy + sy * 2.2)), 0, ESP_Z0 + 3.0)
         blk -= box(*sorted((cx - sx * 0.3, cx + sx * 10)), *sorted((cy - sy * 0.3, cy + sy * 10)), ESP_Z0, 99)
         b += blk ^ prism(plate, 0, 99)
-    # breadboard outline, shallow
-    b -= prism(rrect(-BB[0] / 2 - 0.5, BB[0] / 2 + 0.5, 12, 12 + BB[1] + 1, 1.5), BASE_T - 0.6, 99) 
     # servo tower: flange rests on its front face, body top pokes through toward the back wall
     t = box(SV_X - 9, SV_X + 9, TOWER_Y0, TOWER_Y0 + TOWER_T, 0, SV_Z0 + SV_L / 2 + SV_FLANGE_L / 2 + 1.2)
     t -= box(SV_X - SV_W / 2 - 0.3, SV_X + SV_W / 2 + 0.3, 0, D, SV_Z0 - 0.3, SV_Z0 + SV_L + 0.3)
@@ -215,14 +213,14 @@ def cap():
 def flag():
     """modelled in the raised position, in the plane just outside the back wall. front face at y = D + 1.6"""
     y0, t = D + 1.6, 4.0
-    cs = circle(9, SV_X, SHAFT_Z) + rect(SV_X - 4.5, SV_X + 4.5, SHAFT_Z, SHAFT_Z + ARM) + \
+    cs = circle(7, SV_X, SHAFT_Z) + rect(SV_X - 4.5, SV_X + 4.5, SHAFT_Z, SHAFT_Z + ARM) + \
          rrect(SV_X - SIGN[0] / 2, SV_X + SIGN[0] / 2, SHAFT_Z + ARM - SIGN[1] / 2, SHAFT_Z + ARM + SIGN[1] / 2, 5)
     to_world = lambda m: m.rotate((90, 0, 0)).translate((0, y0 + t, 0))   # (x, z, depth) -> world
     f = to_world(cs.extrude(t))
     horn = CS.batch_hull([circle(HORN_W0 / 2, SV_X, SHAFT_Z), circle(HORN_W1 / 2, SV_X, SHAFT_Z + HORN_L - HORN_W1 / 2)])
     f -= to_world(horn.extrude(2.2).translate((0, 0, t - 2.0)))
     f -= to_world(circle(2.4, SV_X, SHAFT_Z).extrude(20).translate((0, 0, -5)))
-    lab = text_cs("NO.", 17).translate((SV_X, SHAFT_Z + ARM))
+    lab = text_cs("NO.", 12).translate((SV_X, SHAFT_Z + ARM))
     f -= to_world(lab.extrude(2).translate((0, 0, t - 0.8)))
     return f
 
@@ -275,7 +273,7 @@ def write_3mf(path, objs):
         z.writestr("_rels/.rels", '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
         z.writestr("3D/3dmodel.model", model)
         z.writestr("Metadata/model_settings.config", f'<?xml version="1.0" encoding="UTF-8"?><config>{"".join(cfg)}</config>')
-        z.writestr("Metadata/project_settings.config", json.dumps({"enable_prime_tower": "0", "filament_colour": ["#111111", "#C12E1F", "#F2C200"]}))
+        z.writestr("Metadata/project_settings.config", json.dumps({"enable_prime_tower": "0", "filament_colour": ["#1F4FBF", "#C12E1F", "#FFFFFF", "#111111"], "enable_support": "0", "wall_loops": "2", "sparse_infill_density": "5%", "layer_height": "0.28"}))
 
 
 if __name__ == "__main__":
@@ -295,13 +293,12 @@ if __name__ == "__main__":
     servo = box(SV_X - SV_W / 2, SV_X + SV_W / 2, SV_TOP_Y - SV_H, SV_TOP_Y, hz, hz + SV_L) + \
             box(SV_X - SV_W / 2, SV_X + SV_W / 2, TOWER_Y0 - 2.5, TOWER_Y0, hz + SV_L / 2 - SV_FLANGE_L / 2, hz + SV_L / 2 + SV_FLANGE_L / 2)
     esp = box(ESP_X0, ESP_X0 + ESP[0], ESP_Y0, ESP_Y0 + ESP[1], ESP_Z0, ESP_Z0 + 1.6)
-    dupont = box(ESP_X0 + 6, ESP_X0 + ESP[0] - 6, ESP_Y0, ESP_Y0 + ESP[1], ESP_Z0 + 1.6, ESP_Z0 + 24)
+    dupont = box(ESP_X0, ESP_X0 + ESP[0], ESP_Y0 + 6, ESP_Y0 + ESP[1] - 6, ESP_Z0 + 1.6, ESP_Z0 + 24)
     switch = box(BTN[0] - MX_HOUSING / 2, BTN[0] + MX_HOUSING / 2, BTN[1] - MX_HOUSING / 2, BTN[1] + MX_HOUSING / 2, PLATE_TOP + 0.01, PLATE_TOP + 6.0)
-    under_switch = box(BTN[0] - 7, BTN[0] + 7, BTN[1] - 7, BTN[1] + 7, PLATE_TOP - 22, PLATE_TOP - MX_PLATE)
-    bread = box(-BB[0] / 2, BB[0] / 2, 12.5, 12.5 + BB[1], BASE_T - 0.6, BASE_T + 8)
+    under_switch = box(BTN[0] - 7, BTN[0] + 7, BTN[1] - 7, BTN[1] + 7, PLATE_TOP - 19, PLATE_TOP - MX_PLATE)
     oled = on_slope(box(-OL_PCB[0] / 2, OL_PCB[0] / 2, OL_V - OL_VIEW_DV - OL_PCB[1] / 2, OL_V - OL_VIEW_DV + OL_PCB[1] / 2, -WALL - 1.6, -WALL - 0.02))
-    plug = box(-W / 2 - 20, ESP_X0, USB_Y - 6.2, USB_Y + 6.2, ESP_Z0 - 4.85, ESP_Z0 + 1.6)
-    mocks = {"servo": servo, "esp32": esp, "esp32 wires": dupont, "switch": switch, "wires under switch": under_switch, "breadboard": bread, "oled": oled, "usb plug": plug}
+    plug = box(USB_X - 6.2, USB_X + 6.2, ESP_Y0 + ESP[1], D + 20, ESP_Z0 - 4.85, ESP_Z0 + 1.6)
+    mocks = {"servo": servo, "esp32": esp, "esp32 wires": dupont, "switch": switch, "wires under switch": under_switch, "oled": oled, "usb plug": plug}
     for mn, mv in mocks.items():
         for pn in ("shell", "base", "cup"):
             if mn == "usb plug" and pn == "base":
@@ -328,6 +325,7 @@ if __name__ == "__main__":
     to_tm(rest).export(os.path.join(OUT, "asm_flag_rest.stl"))
     colour = {"shell": "black", "base": "black", "cup": "yellow", "cap": "red", "flag": "yellow"}
     ext = {"black": 1, "red": 2, "yellow": 3}
+    ext_of = {"shell": 1, "base": 1, "cap": 2, "flag": 3, "cup": 4}
     printed = {
         "shell": on_bed(P["shell"].rotate((180, 0, 0))),     # deck down
         "base": on_bed(P["base"]),
@@ -338,8 +336,8 @@ if __name__ == "__main__":
     for n, p in printed.items():
         to_tm(p).export(os.path.join(OUT, f"dpb_{n}_{colour[n]}.stl"))
         print(n, [round(x, 1) for x in p.bounding_box()], f"{p.volume() * 1.24 / 1000:.0f} g solid")
-    pos = {"shell": (66, 66), "base": (192, 62), "cup": (38, 180), "cap": (100, 176), "flag": (195, 185)}
-    write_3mf(os.path.join(OUT, "dont-press-button_plate.3mf"), [(n, printed[n], ext[colour[n]], pos[n]) for n in pos])
+    pos = {"shell": (60, 60), "base": (145, 60), "cup": (48, 145), "cap": (105, 145), "flag": (165, 148)}
+    write_3mf(os.path.join(OUT, "dont-press-button_plate.3mf"), [(n, printed[n], ext_of[n], pos[n]) for n in pos])
     fp = fit_parts()
     fpos = {"switch": (40, 40), "cap_sockets": (95, 40), "servo": (50, 105), "screen": (110, 100)}
     fit = {n: on_bed(p) for n, p in fp.items()}

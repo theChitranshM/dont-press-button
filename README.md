@@ -32,7 +32,7 @@ gift 3 of the 24 i'm building for myself
 | buzzer | a **passive** buzzer module (there's one in the 37-in-1 sensor kits) |
 | wiring | dupont jumpers. no breadboard |
 | power | a usb cable that carries **data** |
-| case | PLA, about 100 g. [files here](case/). optional, it works as a pile of wires |
+| case | PLA, about 60 g. [files here](case/). optional, it works as a pile of wires |
 
 no soldering.
 
