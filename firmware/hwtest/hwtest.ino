@@ -21,8 +21,9 @@ void setup() {
   ledcAttachChannel(PIN_BUZZER, 2000, 10, 2);
   ledcWrite(PIN_BUZZER, 0);
   oled.init();
+  oled.setRotation(2);
   oled.fillScreen(0);
-  oled.setTextColor(1, 0);
+  oled.setTextColor(TFT_WHITE, TFT_BLACK);
   oled.setTextSize(2);
   oled.drawString("screen ok", 8, 4);
   oled.display();
@@ -47,6 +48,10 @@ void loop() {
     int us = (phase++ & 1) ? 1900 : 1000;
     Serial.printf("servo -> %d us, buzzer chirp\n", us);
     ledcWrite(PIN_SERVO, (uint32_t)us * 16383 / 20000);
-    ledcWriteTone(PIN_BUZZER, 1800); delay(120); ledcWrite(PIN_BUZZER, 0);
+    ledcWriteTone(PIN_BUZZER, 1800); delay(400); ledcWrite(PIN_BUZZER, 0);   // passive buzzer
+    delay(250);
+    ledcDetach(PIN_BUZZER);                                                    // active buzzer: steady high
+    pinMode(PIN_BUZZER, OUTPUT); digitalWrite(PIN_BUZZER, HIGH); delay(400); digitalWrite(PIN_BUZZER, LOW);
+    ledcAttachChannel(PIN_BUZZER, 2000, 10, 2); ledcWrite(PIN_BUZZER, 0);
   }
 }

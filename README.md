@@ -38,8 +38,8 @@ no soldering.
 
 ## what's actually tested
 
-- **tested:** the firmware compiles (both sketches), and the case model passes its own checks for collisions, button travel and the sign's swing.
-- **not tested yet:** the firmware running on the board, the wiring below on real parts, and the case in plastic (never printed). this section gets shorter as i build mine.
+- **tested on the real parts:** the wiring below, the screen, switch, buzzer and servo, the idle loop, all three presses including the third one.
+- **not tested yet:** the case in plastic (never printed), with the sign on the servo. this section gets shorter as i build mine.
 
 ## build it
 

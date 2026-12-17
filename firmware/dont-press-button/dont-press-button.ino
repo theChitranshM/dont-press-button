@@ -29,8 +29,8 @@ void quiet() { ledcWrite(PIN_BUZZER, 0); }
 
 // up to 4 lines split on \n, centred. size 2 fits 10 characters a line.
 void show(const char *txt, int size = 2, bool invert = false, int dx = 0) {
-  scr.fillScreen(invert ? 1 : 0);
-  scr.setTextColor(invert ? 0 : 1);
+  scr.fillScreen(invert ? TFT_WHITE : TFT_BLACK);
+  scr.setTextColor(invert ? TFT_BLACK : TFT_WHITE);
   scr.setTextSize(size);
   int lines = 1;
   for (const char *p = txt; *p; p++) if (*p == '\n') lines++;
@@ -115,7 +115,7 @@ void ultimate() {
   tone_(3100);
   for (int i = 0; i < 14; i++) { flagAt(i & 1 ? 0.75 : 0.6); delay(100); }
   quiet();
-  scr.fillScreen(0); scr.pushSprite(0, 0);  // plays dead
+  scr.fillScreen(TFT_BLACK); scr.pushSprite(0, 0);  // plays dead
   flagAt(0);
   Serial.println("event: playing dead");
   delay(3200);
@@ -199,8 +199,8 @@ void setup() {
   flagAt(0);
   quiet();
   if (!oled.init()) Serial.println("oled: init failed, check SDA 21 / SCL 22 / 3V3 / GND");
-  oled.setRotation(0);
-  scr.setColorDepth(1);
+  oled.setRotation(2);   // upright with the header pins at the top. 0 flips it
+  scr.setColorDepth(8);
   scr.createSprite(128, 64);
   scr.setFont(&fonts::Font0);
   idleStart();
