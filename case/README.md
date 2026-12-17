@@ -23,7 +23,7 @@
 
 ## put it together
 
-1. base: ESP32 into the four corners, chips down, pins up, usb toward the left edge. mini breadboard sticks into the outline at the front. servo through the tower from the front, ears against it (M2 screws, or tape), shaft toward the back edge.
+1. base: ESP32 into the four corners, chips down, pins up, usb toward the left edge. servo through the tower from the front, ears against it (M2 screws, or tape), shaft toward the back edge.
 2. shell: OLED into the corners behind the window, a bit of tape over it. buzzer taped by the slots on the right.
 3. switch into the cup, wires on its legs, cup into the hole in the top from above, wires down.
 4. connect everything as in the main README. test it now, before it's closed.

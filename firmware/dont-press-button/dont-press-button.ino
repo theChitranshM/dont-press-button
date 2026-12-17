@@ -191,6 +191,7 @@ void setup() {
   Serial.begin(115200);
   pinMode(PIN_BUTTON, INPUT_PULLUP);
   pinMode(PIN_BOOT, INPUT_PULLUP);
+  for (int g : {PIN_BUTTON_GND, PIN_BUZZER_GND}) { pinMode(g, OUTPUT); digitalWrite(g, LOW); }
   prefs.begin("dontpress");
   restUs = prefs.getInt("rest", restUs);
   upUs = prefs.getInt("up", upUs);

@@ -6,6 +6,8 @@
 #define PIN_SDA     21
 #define PIN_SCL     22
 #define PIN_BUTTON  27   // blue switch, other leg to GND
+#define PIN_BUTTON_GND 26   // held LOW: a spare ground for the switch, so no breadboard is needed
+#define PIN_BUZZER_GND 33   // held LOW: a spare ground for the buzzer
 #define PIN_BOOT    0    // on-board BOOT button, works as a second press
 #define PIN_SERVO   13
 #define PIN_BUZZER  25   // passive buzzer (37-in-1 kit)

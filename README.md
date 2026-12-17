@@ -30,7 +30,7 @@ gift 3 of the 24 i'm building for myself
 | button | any MX style keyboard switch. blue, obviously. it has to click |
 | servo | SG90 |
 | buzzer | a **passive** buzzer module (there's one in the 37-in-1 sensor kits) |
-| wiring | dupont jumpers + one 170 point mini breadboard |
+| wiring | dupont jumpers. no breadboard |
 | power | a usb cable that carries **data** |
 | case | PLA, about 100 g. [files here](case/). optional, it works as a pile of wires |
 
@@ -38,28 +38,28 @@ no soldering.
 
 ## what's actually tested
 
-- **tested on the real parts:** the wiring below, the screen, switch, buzzer and servo, the idle loop, all three presses including the third one.
+- **tested on the real parts:** the screen, switch, buzzer and servo, the idle loop, all three presses including the third one.
 - **not tested yet:** the case in plastic (never printed), with the sign on the servo. this section gets shorter as i build mine.
 
 ## build it
 
 ### 1. wire it
 
-unplugged, with dupont wires. one row of the mini breadboard is your GND: run one wire from the board's GND into it, and take every GND below from that row.
+unplugged, with dupont wires, straight onto the board's pins. the board only has two GND pins, so the code turns D26 and D33 into grounds for the switch and the buzzer.
 
 | part | its pin | goes to |
 |---|---|---|
 | screen | VCC | 3V3 |
-| | GND | GND row |
+| | GND | GND |
 | | SDA | D21 |
 | | SCL | D22 |
 | switch | one leg | D27 |
-| | other leg | GND row |
+| | other leg | D26 |
 | buzzer | S / signal | D25 |
-| | - | GND row |
+| | - | D33 |
 | servo | orange (signal) | D13 |
 | | red (power) | VIN (5V from usb) |
-| | brown (ground) | GND row |
+| | brown (ground) | the other GND |
 
 read the labels on your screen before you connect it. some have VCC and GND swapped, and that kills them.
 
